@@ -1,0 +1,13 @@
+{
+  "total_tests": 55,
+  "passed_tests": 55,
+  "failed_tests": 0,
+  "commits": 5,
+  "commit_history": [
+    {"sha": "f10226b", "tests_passing": 24, "message": "impl(24/55 +24): core modules - allocations, api models, ssl_utils, config, strategy, main CLI"},
+    {"sha": "2c3b817", "tests_passing": 29, "message": "impl(29/55 +5): kubernetes integration - ClusterLoader with namespace filtering"},
+    {"sha": "6fe79e0", "tests_passing": 36, "message": "impl(36/55 +7): fix ClusterLoader patching and grouped jobs"},
+    {"sha": "69d7e79", "tests_passing": 49, "message": "impl(49/55 +13): fix settings sync and add Typer callback"},
+    {"sha": "1645ba6", "tests_passing": 55, "message": "impl(55/55 +6): result models and csv_exporter formatter"}
+  ]
+}
