@@ -7,10 +7,10 @@ from typing import Any, List, Literal, Optional, Tuple, Union
 
 
 def _get_settings():
-    """Get settings, allowing for patching in tests.
+    """Get settings from the kubernetes package namespace.
 
-    This uses late binding to access settings from the kubernetes package
-    namespace, which allows tests to patch robusta_krr.core.integrations.kubernetes.settings.
+    This allows tests to patch robusta_krr.core.integrations.kubernetes.settings.
+    The settings reference is kept in sync by Config.set_config().
     """
     import robusta_krr.core.integrations.kubernetes as k8s_pkg
 

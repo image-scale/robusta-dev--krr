@@ -7,6 +7,16 @@ import typer
 
 app = typer.Typer()
 
+
+@app.callback()
+def callback():
+    """KRR - Kubernetes Resource Recommender.
+
+    Helps you find the right amount of resources for your containers.
+    """
+    pass
+
+
 # Flag to track if commands are loaded
 _commands_loaded = False
 

@@ -105,6 +105,12 @@ class Config:
         global settings
         Config._instance = config
         settings = config
+        # Also update the kubernetes module's settings reference to stay in sync
+        try:
+            import robusta_krr.core.integrations.kubernetes as k8s
+            k8s.settings = config
+        except ImportError:
+            pass
 
     @staticmethod
     def load_kubeconfig() -> None:
