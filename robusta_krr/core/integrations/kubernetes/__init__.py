@@ -4,5 +4,6 @@ from robusta_krr.core.integrations.kubernetes.loader import (
     KubernetesLoader,
     LightweightJobInfo,
 )
+from robusta_krr.core.models.config import settings
 
-__all__ = ["ClusterLoader", "KubernetesLoader", "LightweightJobInfo"]
+__all__ = ["ClusterLoader", "KubernetesLoader", "LightweightJobInfo", "settings"]
