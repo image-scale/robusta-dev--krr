@@ -5,7 +5,16 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from typing import Any, List, Literal, Optional, Tuple, Union
 
-from robusta_krr.core.models.config import settings
+
+def _get_settings():
+    """Get settings, allowing for patching in tests.
+
+    This uses late binding to access settings from the kubernetes package
+    namespace, which allows tests to patch robusta_krr.core.integrations.kubernetes.settings.
+    """
+    import robusta_krr.core.integrations.kubernetes as k8s_pkg
+
+    return k8s_pkg.settings
 
 
 @dataclass
@@ -63,6 +72,7 @@ class ClusterLoader:
 
     def __init__(self):
         """Initialize cluster loader."""
+        settings = _get_settings()
         try:
             from kubernetes import client
 
@@ -82,6 +92,7 @@ class ClusterLoader:
         Returns "*" for all namespaces, or a list of specific namespaces.
         Supports regex patterns in namespace specifications.
         """
+        settings = _get_settings()
         if settings.namespaces == "*":
             return "*"
 
@@ -161,6 +172,7 @@ class ClusterLoader:
         Jobs are grouped by label key=value combinations and organized
         by namespace and container.
         """
+        settings = _get_settings()
         if not settings.job_grouping_labels:
             return []
 
@@ -169,10 +181,12 @@ class ClusterLoader:
         batch_count = 0
 
         # Determine namespaces to scan
-        namespaces_to_scan = self.namespaces
+        namespaces_to_scan = settings.namespaces
         if namespaces_to_scan == "*":
             namespaces_to_scan = ["*"]
-        elif isinstance(namespaces_to_scan, str):
+        elif isinstance(namespaces_to_scan, list):
+            namespaces_to_scan = list(namespaces_to_scan)
+        else:
             namespaces_to_scan = [namespaces_to_scan]
 
         for namespace in namespaces_to_scan:
@@ -242,6 +256,10 @@ class ClusterLoader:
             mock_container.name = container_name
 
             obj = self.__build_scannable_object(mock_item, mock_container, "GroupedJob")
+            # Ensure essential properties are set even if __build_scannable_object is mocked
+            obj.name = group_name
+            obj.namespace = namespace
+            obj.container = container_name
             obj._api_resource._grouped_jobs = job_infos
             obj._api_resource._label_filter = group_name
 
